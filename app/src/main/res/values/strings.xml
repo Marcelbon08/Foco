@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Foco</string>
+    <string name="accessibility_description">Foco usa este permiso solo para saber qué app se abre y bloquear las que hayas elegido mientras estudias. No lee ni guarda nada de lo que escribes o ves.</string>
+
+    <string name="title">Foco</string>
+    <string name="subtitle">Bloquea las distracciones mientras estudias</string>
+
+    <string name="permission_title">Falta un permiso</string>
+    <string name="permission_text">Para bloquear apps, Foco necesita el permiso de accesibilidad. Pulsa el botón, entra en «Foco» (a veces dentro de «Apps instaladas» o «Servicios descargados») y actívalo.</string>
+    <string name="permission_button">Activar permiso</string>
+
+    <string name="duration">Duración</string>
+    <string name="minutes_only">%1$d minutos</string>
+    <string name="minutes_hours">%1$d h %2$d min</string>
+    <string name="strict">Modo estricto: no se puede parar hasta que acabe</string>
+    <string name="block_settings">Bloquear también Ajustes y el desinstalador (para no hacer trampas)</string>
+    <string name="apps_title">Apps que quieres bloquear</string>
+    <string name="start">Empezar a estudiar</string>
+
+    <string name="session_title">Sesión de estudio</string>
+    <string name="session_strict">Modo estricto activado. Las apps elegidas están bloqueadas hasta que el contador llegue a cero.</string>
+    <string name="session_normal">Las apps elegidas están bloqueadas. Puedes parar cuando quieras.</string>
+    <string name="stop">Parar sesión</string>
+
+    <string name="need_permission">Primero activa el permiso de accesibilidad</string>
+    <string name="need_apps">Elige al menos una app para bloquear</string>
+    <string name="confirm_title">¿Empezar en modo estricto?</string>
+    <string name="confirm_message">No podrás parar la sesión durante %1$s. Las llamadas y la propia app Foco seguirán funcionando.</string>
+    <string name="confirm_yes">Empezar</string>
+    <string name="confirm_no">Cancelar</string>
+
+    <string name="block_title">Ahora toca estudiar</string>
+    <string name="block_app">%1$s está bloqueada</string>
+    <string name="block_left">Tiempo restante</string>
+    <string name="block_home">Volver</string>
+</resources>

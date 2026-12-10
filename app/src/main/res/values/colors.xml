@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ink">#1B1F3B</color>
+    <color name="muted">#5B6078</color>
+    <color name="accent">#2E7D5B</color>
+    <color name="bg">#F6F4EE</color>
+    <color name="card">#FFFFFF</color>
+    <color name="warn_bg">#FFF1D6</color>
+    <color name="block_bg">#14261E</color>
+    <color name="block_text">#EAF5EE</color>
+    <color name="block_muted">#9DBFAE</color>
+</resources>
