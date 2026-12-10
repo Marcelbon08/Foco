@@ -11,21 +11,36 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="@string/title"
-            android:textColor="@color/ink"
-            android:textSize="34sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/title"
+                android:textColor="?attr/fcInk"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/theme_button"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="?attr/fcAccent" />
+        </LinearLayout>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
             android:text="@string/subtitle"
-            android:textColor="@color/muted"
+            android:textColor="?attr/fcMuted"
             android:textSize="16sp" />
 
         <!-- Estadísticas -->
@@ -48,7 +63,7 @@
                     android:id="@+id/stat_today"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/accent"
+                    android:textColor="?attr/fcAccent"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
@@ -56,7 +71,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/stat_today"
-                    android:textColor="@color/muted"
+                    android:textColor="?attr/fcMuted"
                     android:textSize="13sp" />
             </LinearLayout>
 
@@ -71,7 +86,7 @@
                     android:id="@+id/stat_streak"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/accent"
+                    android:textColor="?attr/fcAccent"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
@@ -79,7 +94,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/stat_streak"
-                    android:textColor="@color/muted"
+                    android:textColor="?attr/fcMuted"
                     android:textSize="13sp" />
             </LinearLayout>
 
@@ -94,7 +109,7 @@
                     android:id="@+id/stat_total"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/accent"
+                    android:textColor="?attr/fcAccent"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
@@ -102,7 +117,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/stat_total"
-                    android:textColor="@color/muted"
+                    android:textColor="?attr/fcMuted"
                     android:textSize="13sp" />
             </LinearLayout>
         </LinearLayout>
@@ -121,7 +136,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/permission_title"
-                android:textColor="@color/ink"
+                android:textColor="?attr/fcInk"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -130,7 +145,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="@string/permission_text"
-                android:textColor="@color/ink"
+                android:textColor="?attr/fcInk"
                 android:textSize="15sp" />
 
             <Button
@@ -157,7 +172,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/session_title"
-                android:textColor="@color/muted"
+                android:textColor="?attr/fcMuted"
                 android:textSize="16sp" />
 
             <TextView
@@ -166,7 +181,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginVertical="8dp"
                 android:fontFamily="monospace"
-                android:textColor="@color/accent"
+                android:textColor="?attr/fcAccent"
                 android:textSize="56sp"
                 android:textStyle="bold" />
 
@@ -175,7 +190,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:textColor="@color/ink"
+                android:textColor="?attr/fcInk"
                 android:textSize="15sp" />
 
             <Button
@@ -192,7 +207,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="@string/emergency"
-                android:textColor="@color/muted" />
+                android:textColor="?attr/fcMuted" />
         </LinearLayout>
 
         <!-- Configuración -->
@@ -213,7 +228,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/duration"
-                    android:textColor="@color/muted"
+                    android:textColor="?attr/fcMuted"
                     android:textSize="14sp" />
 
                 <LinearLayout
@@ -232,7 +247,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginHorizontal="8dp"
                         android:text="@string/hours"
-                        android:textColor="@color/ink"
+                        android:textColor="?attr/fcInk"
                         android:textSize="16sp" />
 
                     <NumberPicker
@@ -246,7 +261,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginHorizontal="8dp"
                         android:text="@string/minutes"
-                        android:textColor="@color/ink"
+                        android:textColor="?attr/fcInk"
                         android:textSize="16sp" />
                 </LinearLayout>
 
@@ -308,7 +323,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginVertical="16dp"
-                android:backgroundTint="@color/accent"
+                android:backgroundTint="?attr/fcAccent"
                 android:text="@string/start"
                 android:textColor="#FFFFFF"
                 android:textSize="17sp" />
@@ -326,7 +341,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/schedules_title"
-                    android:textColor="@color/ink"
+                    android:textColor="?attr/fcInk"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -335,7 +350,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
                     android:text="@string/schedules_hint"
-                    android:textColor="@color/muted"
+                    android:textColor="?attr/fcMuted"
                     android:textSize="14sp" />
 
                 <LinearLayout
@@ -357,7 +372,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/apps_title"
-                android:textColor="@color/ink"
+                android:textColor="?attr/fcInk"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -372,7 +387,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textColor="@color/muted"
+                    android:textColor="?attr/fcMuted"
                     android:textSize="14sp" />
 
                 <Button

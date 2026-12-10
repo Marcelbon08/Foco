@@ -72,6 +72,11 @@ class Store(context: Context) {
         get() = prefs.getBoolean("blockSettings", false)
         set(value) = prefs.edit().putBoolean("blockSettings", value).apply()
 
+    /** 0 = como el sistema, 1 = claro, 2 = negro */
+    var themeMode: Int
+        get() = prefs.getInt("theme", 0)
+        set(value) = prefs.edit().putInt("theme", value).apply()
+
     var lastMinutes: Int
         get() = prefs.getInt("minutes", 60)
         set(value) = prefs.edit().putInt("minutes", value).apply()

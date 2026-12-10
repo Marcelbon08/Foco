@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colores que cambian según el tema (claro / negro) -->
+    <attr name="fcInk" format="color" />
+    <attr name="fcMuted" format="color" />
+    <attr name="fcAccent" format="color" />
+    <attr name="fcBg" format="color" />
+    <attr name="fcCard" format="color" />
+    <attr name="fcWarnBg" format="color" />
+</resources>

@@ -1,14 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Foco" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="fcInk">@color/ink</item>
+        <item name="fcMuted">@color/muted</item>
+        <item name="fcAccent">@color/accent</item>
+        <item name="fcBg">@color/bg</item>
+        <item name="fcCard">@color/card</item>
+        <item name="fcWarnBg">@color/warn_bg</item>
         <item name="android:colorPrimary">@color/accent</item>
         <item name="android:colorPrimaryDark">@color/bg</item>
         <item name="android:colorAccent">@color/accent</item>
         <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowBackground">@color/bg</item>
         <item name="android:textColorPrimary">@color/ink</item>
         <item name="android:textColorSecondary">@color/muted</item>
+    </style>
+
+    <style name="Theme.Foco.Dark" parent="android:Theme.Material.NoActionBar">
+        <item name="fcInk">@color/ink_dark</item>
+        <item name="fcMuted">@color/muted_dark</item>
+        <item name="fcAccent">@color/accent_dark</item>
+        <item name="fcBg">@color/bg_dark</item>
+        <item name="fcCard">@color/card_dark</item>
+        <item name="fcWarnBg">@color/warn_bg_dark</item>
+        <item name="android:colorPrimary">@color/accent_dark</item>
+        <item name="android:colorPrimaryDark">@color/bg_dark</item>
+        <item name="android:colorAccent">@color/accent_dark</item>
+        <item name="android:statusBarColor">@color/bg_dark</item>
+        <item name="android:navigationBarColor">@color/bg_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@color/bg_dark</item>
+        <item name="android:textColorPrimary">@color/ink_dark</item>
+        <item name="android:textColorSecondary">@color/muted_dark</item>
     </style>
 
     <style name="Theme.Foco.Block" parent="android:Theme.Material.NoActionBar">

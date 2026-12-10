@@ -1,11 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Tema claro -->
     <color name="ink">#1B1F3B</color>
     <color name="muted">#5B6078</color>
     <color name="accent">#2E7D5B</color>
     <color name="bg">#F6F4EE</color>
     <color name="card">#FFFFFF</color>
     <color name="warn_bg">#FFF1D6</color>
+
+    <!-- Tema negro -->
+    <color name="ink_dark">#F2F2F2</color>
+    <color name="muted_dark">#9A9A9A</color>
+    <color name="accent_dark">#4CC38A</color>
+    <color name="bg_dark">#000000</color>
+    <color name="card_dark">#141414</color>
+    <color name="warn_bg_dark">#33280F</color>
+
+    <!-- Pantalla de bloqueo -->
     <color name="block_bg">#14261E</color>
     <color name="block_text">#EAF5EE</color>
     <color name="block_muted">#9DBFAE</color>

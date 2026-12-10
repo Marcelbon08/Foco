@@ -5,6 +5,7 @@ import android.app.AlertDialog
 import android.app.TimePickerDialog
 import android.content.ComponentName
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -58,8 +59,16 @@ class MainActivity : Activity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(if (useDarkTheme()) R.style.Theme_Foco_Dark else R.style.Theme_Foco)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        val themeButton = findViewById<Button>(R.id.theme_button)
+        themeButton.text = resources.getStringArray(R.array.theme_names)[store.themeMode.coerceIn(0, 2)]
+        themeButton.setOnClickListener {
+            store.themeMode = (store.themeMode + 1) % 3
+            recreate()
+        }
 
         permissionCard = findViewById(R.id.permission_card)
         setupGroup = findViewById(R.id.setup_group)
@@ -143,6 +152,20 @@ class MainActivity : Activity() {
         handler.removeCallbacks(tick)
     }
 
+    private fun useDarkTheme(): Boolean = when (store.themeMode) {
+        1 -> false
+        2 -> true
+        else -> (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
+    }
+
+    private fun themeColor(attr: Int): Int {
+        val a = theme.obtainStyledAttributes(intArrayOf(attr))
+        val color = a.getColor(0, 0)
+        a.recycle()
+        return color
+    }
+
     private fun minutes(): Int = hoursPicker.value * 60 + minutesPicker.value * 5
 
     private fun toast(res: Int) = Toast.makeText(this, res, Toast.LENGTH_LONG).show()
@@ -221,7 +244,7 @@ class MainActivity : Activity() {
         if (list.isEmpty()) {
             val empty = TextView(this)
             empty.setText(R.string.no_schedules)
-            empty.setTextColor(getColor(R.color.muted))
+            empty.setTextColor(themeColor(R.attr.fcMuted))
             empty.textSize = 15f
             scheduleList.addView(empty)
             return
@@ -241,7 +264,7 @@ class MainActivity : Activity() {
                 days
             )
             text.textSize = 16f
-            text.setTextColor(getColor(R.color.ink))
+            text.setTextColor(themeColor(R.attr.fcInk))
             row.addView(text, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
 
             val delete = Button(this, null, android.R.attr.borderlessButtonStyle)

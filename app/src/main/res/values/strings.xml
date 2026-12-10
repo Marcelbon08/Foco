@@ -6,6 +6,12 @@
     <string name="title">Foco</string>
     <string name="subtitle">Bloquea las distracciones mientras estudias</string>
 
+    <string-array name="theme_names">
+        <item>Tema: sistema</item>
+        <item>Tema: claro</item>
+        <item>Tema: negro</item>
+    </string-array>
+
     <string name="permission_title">Falta un permiso</string>
     <string name="permission_text">Para bloquear apps, Foco necesita el permiso de accesibilidad. Pulsa el botón, entra en «Foco» (a veces dentro de «Apps instaladas» o «Servicios descargados») y actívalo.</string>
     <string name="permission_button">Activar permiso</string>
