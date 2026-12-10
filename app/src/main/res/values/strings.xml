@@ -103,7 +103,9 @@
     <string name="block_left">Tiempo restante</string>
     <string name="block_attempts">Intentos de distraerte en esta sesión: %1$d</string>
     <string name="block_home">Volver</string>
-    <string name="block_open">Abrir Foco</string>
+    <string name="block_open">Ir a Foco</string>
+    <string name="block_close">Cerrar</string>
+    <string name="block_redirect">Te llevo a Foco en %1$d…</string>
     <string-array name="quotes">
         <item>Cada minuto que aguantas ahora es un minuto menos de agobio antes del examen.</item>
         <item>El móvil seguirá ahí. Tus apuntes, también. Elige bien.</item>

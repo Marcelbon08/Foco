@@ -36,10 +36,13 @@
         <item name="android:textColorSecondary">@color/muted_dark</item>
     </style>
 
-    <style name="Theme.Foco.Block" parent="android:Theme.Material.NoActionBar">
+    <!-- Ventanita pequeña que aparece al abrir una app bloqueada -->
+    <style name="Theme.Foco.Block" parent="android:Theme.Material.Dialog.NoActionBar">
         <item name="android:colorAccent">@color/block_muted</item>
-        <item name="android:statusBarColor">@color/block_bg</item>
-        <item name="android:navigationBarColor">@color/block_bg</item>
-        <item name="android:windowBackground">@color/block_bg</item>
+        <item name="android:windowBackground">@drawable/block_dialog_bg</item>
+        <item name="android:windowCloseOnTouchOutside">false</item>
+        <item name="android:windowMinWidthMinor">90%</item>
+        <item name="android:windowMinWidthMajor">55%</item>
+        <item name="android:backgroundDimAmount">0.6</item>
     </style>
 </resources>
