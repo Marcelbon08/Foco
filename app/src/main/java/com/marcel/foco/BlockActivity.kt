@@ -16,10 +16,13 @@ class BlockActivity : Activity() {
     private val handler = Handler(Looper.getMainLooper())
     private lateinit var timer: TextView
     private lateinit var appName: TextView
+    private lateinit var quote: TextView
+    private lateinit var attempts: TextView
 
     private val tick = object : Runnable {
         override fun run() {
-            val left = store.remainingMs()
+            store.settle()
+            val left = store.blockRemainingMs()
             if (left <= 0L) {
                 finish()
                 return
@@ -34,7 +37,13 @@ class BlockActivity : Activity() {
         setContentView(R.layout.activity_block)
         timer = findViewById(R.id.block_timer)
         appName = findViewById(R.id.block_app)
+        quote = findViewById(R.id.block_quote)
+        attempts = findViewById(R.id.block_attempts)
         findViewById<Button>(R.id.block_home).setOnClickListener { goHome() }
+        findViewById<Button>(R.id.block_open).setOnClickListener {
+            startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            finish()
+        }
         showApp(intent)
     }
 
@@ -52,6 +61,8 @@ class BlockActivity : Activity() {
             null
         }
         appName.text = if (label != null) getString(R.string.block_app, label) else ""
+        quote.text = resources.getStringArray(R.array.quotes).random()
+        attempts.text = getString(R.string.block_attempts, store.attempts)
     }
 
     override fun onResume() {

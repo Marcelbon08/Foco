@@ -10,28 +10,102 @@
     <string name="permission_text">Para bloquear apps, Foco necesita el permiso de accesibilidad. Pulsa el botón, entra en «Foco» (a veces dentro de «Apps instaladas» o «Servicios descargados») y actívalo.</string>
     <string name="permission_button">Activar permiso</string>
 
+    <!-- Estadísticas -->
+    <string name="stat_today">Hoy</string>
+    <string name="stat_streak">Racha</string>
+    <string name="stat_total">Total</string>
+    <plurals name="days">
+        <item quantity="one">%d día</item>
+        <item quantity="other">%d días</item>
+    </plurals>
+
+    <!-- Sesión manual -->
     <string name="duration">Duración</string>
-    <string name="minutes_only">%1$d minutos</string>
-    <string name="minutes_hours">%1$d h %2$d min</string>
+    <string name="hours">horas</string>
+    <string name="minutes">min</string>
+    <string name="preset_25">25 min</string>
+    <string name="preset_60">1 h</string>
+    <string name="preset_120">2 h</string>
+    <string name="preset_240">4 h</string>
     <string name="strict">Modo estricto: no se puede parar hasta que acabe</string>
     <string name="block_settings">Bloquear también Ajustes y el desinstalador (para no hacer trampas)</string>
-    <string name="apps_title">Apps que quieres bloquear</string>
     <string name="start">Empezar a estudiar</string>
 
+    <!-- Horarios -->
+    <string name="schedules_title">Horarios automáticos</string>
+    <string name="schedules_hint">Foco bloquea solo en estas horas, sin que tengas que darle a nada. Siempre en modo estricto.</string>
+    <string name="no_schedules">Aún no tienes horarios.</string>
+    <string name="add_schedule">Añadir horario</string>
+    <string name="schedule_start">Hora de inicio</string>
+    <string name="schedule_end">Hora de fin</string>
+    <string name="schedule_days">¿Qué días?</string>
+    <string name="schedule_row">%1$s – %2$s · %3$s</string>
+    <string name="schedule_same_time">La hora de inicio y la de fin no pueden ser iguales</string>
+    <string name="schedule_no_days">Elige al menos un día</string>
+    <string name="save">Guardar</string>
+    <string name="delete">Borrar</string>
+    <string-array name="day_names">
+        <item>Lunes</item>
+        <item>Martes</item>
+        <item>Miércoles</item>
+        <item>Jueves</item>
+        <item>Viernes</item>
+        <item>Sábado</item>
+        <item>Domingo</item>
+    </string-array>
+    <string-array name="day_letters">
+        <item>L</item>
+        <item>M</item>
+        <item>X</item>
+        <item>J</item>
+        <item>V</item>
+        <item>S</item>
+        <item>D</item>
+    </string-array>
+
+    <!-- Apps -->
+    <string name="apps_title">Apps que quieres bloquear</string>
+    <string name="search_hint">Buscar app…</string>
+    <string name="select_social">Marcar redes sociales</string>
+    <string name="social_added">%1$d apps añadidas</string>
+    <string name="selected_count">%1$d seleccionadas</string>
+
+    <!-- Sesión en marcha -->
     <string name="session_title">Sesión de estudio</string>
-    <string name="session_strict">Modo estricto activado. Las apps elegidas están bloqueadas hasta que el contador llegue a cero.</string>
-    <string name="session_normal">Las apps elegidas están bloqueadas. Puedes parar cuando quieras.</string>
+    <string name="session_schedule">Horario de estudio activo</string>
+    <string name="session_strict">Modo estricto activado. Las apps elegidas están bloqueadas hasta que el contador llegue a cero.\nIntentos de distraerte: %1$d</string>
+    <string name="session_normal">Las apps elegidas están bloqueadas. Puedes parar cuando quieras.\nIntentos de distraerte: %1$d</string>
     <string name="stop">Parar sesión</string>
+    <string name="emergency">Desbloqueo de emergencia</string>
+    <string name="emergency_title">¿Seguro que es una emergencia?</string>
+    <string name="emergency_message">Para desbloquear, escribe exactamente:\n\n«%1$s»</string>
+    <string name="emergency_phrase">Dejo de estudiar porque es una emergencia de verdad</string>
+    <string name="emergency_unlock">Desbloquear</string>
+    <string name="emergency_wrong">La frase no coincide. ¡Sigue estudiando!</string>
 
     <string name="need_permission">Primero activa el permiso de accesibilidad</string>
     <string name="need_apps">Elige al menos una app para bloquear</string>
+    <string name="need_time">Elige cuánto tiempo quieres estudiar</string>
     <string name="confirm_title">¿Empezar en modo estricto?</string>
-    <string name="confirm_message">No podrás parar la sesión durante %1$s. Las llamadas y la propia app Foco seguirán funcionando.</string>
+    <string name="confirm_message">No podrás parar la sesión durante %1$s (solo con el desbloqueo de emergencia). Las llamadas y la propia app Foco seguirán funcionando.</string>
     <string name="confirm_yes">Empezar</string>
     <string name="confirm_no">Cancelar</string>
 
+    <!-- Pantalla de bloqueo -->
     <string name="block_title">Ahora toca estudiar</string>
     <string name="block_app">%1$s está bloqueada</string>
     <string name="block_left">Tiempo restante</string>
+    <string name="block_attempts">Intentos de distraerte en esta sesión: %1$d</string>
     <string name="block_home">Volver</string>
+    <string name="block_open">Abrir Foco</string>
+    <string-array name="quotes">
+        <item>Cada minuto que aguantas ahora es un minuto menos de agobio antes del examen.</item>
+        <item>El móvil seguirá ahí. Tus apuntes, también. Elige bien.</item>
+        <item>No hace falta ganas, hace falta empezar.</item>
+        <item>Tu yo del examen te lo va a agradecer.</item>
+        <item>Un poco cada día gana a todo el día de golpe.</item>
+        <item>Lo que haces hoy decide cómo te va mañana.</item>
+        <item>Concéntrate ahora y luego disfruta sin culpa.</item>
+        <item>El scroll no aprueba exámenes.</item>
+    </string-array>
 </resources>
