@@ -82,6 +82,21 @@
     <string name="session_strict">Modo estricto activado. Las apps elegidas están bloqueadas hasta que el contador llegue a cero.\nIntentos de distraerte: %1$d</string>
     <string name="session_normal">Las apps elegidas están bloqueadas. Puedes parar cuando quieras.\nIntentos de distraerte: %1$d</string>
     <string name="stop">Parar sesión</string>
+    <string name="pause">Pausar</string>
+    <string name="resume">Seguir estudiando</string>
+    <string name="session_paused">Sesión en pausa</string>
+    <string name="paused_note">El contador está parado, pero las apps siguen bloqueadas.\nLa pausa acaba sola en %1$s.</string>
+    <string name="pause_title">¿Cuánto tiempo de pausa?</string>
+    <string name="pause_message">El contador se para y luego sigue por donde iba. Las apps seguirán bloqueadas. Pausas que te quedan: %1$d.</string>
+    <string name="pause_none">Ya has usado todas las pausas de esta sesión</string>
+    <string-array name="pause_options">
+        <item>10 minutos</item>
+        <item>15 minutos</item>
+        <item>30 minutos</item>
+        <item>45 minutos</item>
+        <item>1 hora</item>
+    </string-array>
+    <string name="week_title">Últimos 7 días</string>
     <string name="emergency">Desbloqueo de emergencia</string>
     <string name="emergency_title">¿Seguro que es una emergencia?</string>
     <string name="emergency_message">Para desbloquear, escribe exactamente:\n\n«%1$s»</string>

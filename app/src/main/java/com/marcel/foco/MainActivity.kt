@@ -40,6 +40,9 @@ class MainActivity : Activity() {
     private lateinit var sessionNote: TextView
     private lateinit var stopButton: Button
     private lateinit var emergencyButton: Button
+    private lateinit var pauseButton: Button
+    private lateinit var resumeButton: Button
+    private lateinit var weekChart: TextView
     private lateinit var hoursPicker: NumberPicker
     private lateinit var minutesPicker: NumberPicker
     private lateinit var strictBox: CheckBox
@@ -78,6 +81,9 @@ class MainActivity : Activity() {
         sessionNote = findViewById(R.id.session_note)
         stopButton = findViewById(R.id.stop_button)
         emergencyButton = findViewById(R.id.emergency_button)
+        pauseButton = findViewById(R.id.pause_button)
+        resumeButton = findViewById(R.id.resume_button)
+        weekChart = findViewById(R.id.week_chart)
         hoursPicker = findViewById(R.id.hours_picker)
         minutesPicker = findViewById(R.id.minutes_picker)
         strictBox = findViewById(R.id.strict_box)
@@ -129,6 +135,11 @@ class MainActivity : Activity() {
             refresh()
         }
         emergencyButton.setOnClickListener { askEmergency() }
+        pauseButton.setOnClickListener { askPause() }
+        resumeButton.setOnClickListener {
+            store.resume()
+            refresh()
+        }
 
         findViewById<Button>(R.id.add_schedule).setOnClickListener { addSchedule() }
         findViewById<Button>(R.id.select_social).setOnClickListener { selectSocial() }
@@ -355,6 +366,33 @@ class MainActivity : Activity() {
         refresh()
     }
 
+    private fun askPause() {
+        if (!store.canPause()) {
+            toast(R.string.pause_none)
+            return
+        }
+        val minutes = intArrayOf(10, 15, 30, 45, 60)
+        AlertDialog.Builder(this)
+            .setTitle(R.string.pause_title)
+            .setMessage(getString(R.string.pause_message, store.pausesLeft()))
+            .setItems(resources.getStringArray(R.array.pause_options)) { _, which ->
+                store.pause(minutes[which])
+                refresh()
+            }
+            .setNegativeButton(R.string.confirm_no, null)
+            .show()
+    }
+
+    private fun renderWeek() {
+        val week = store.lastWeek()
+        val max = maxOf(60, week.maxOf { it.second })
+        val letters = resources.getStringArray(R.array.day_letters)
+        weekChart.text = week.joinToString("\n") { (cal, minutes) ->
+            val bar = "█".repeat(minutes * 12 / max).ifEmpty { if (minutes > 0) "▏" else "·" }
+            "${letters[Schedule.dayIndex(cal)]} $bar ${Store.formatMinutes(minutes)}"
+        }
+    }
+
     private fun askEmergency() {
         val phrase = getString(R.string.emergency_phrase)
         val input = EditText(this)
@@ -388,6 +426,7 @@ class MainActivity : Activity() {
         val streak = store.streak()
         statStreak.text = resources.getQuantityString(R.plurals.days, streak, streak)
         statTotal.text = Store.formatMinutes(store.totalMinutes())
+        renderWeek()
 
         val left = store.blockRemainingMs()
         if (left > 0L) {
@@ -395,13 +434,27 @@ class MainActivity : Activity() {
             val strictNow = store.isStrictNow()
             setupGroup.visibility = View.GONE
             sessionGroup.visibility = View.VISIBLE
-            sessionTitle.setText(if (bySchedule) R.string.session_schedule else R.string.session_title)
-            countdown.text = Store.format(left)
-            sessionNote.text = getString(
-                if (strictNow) R.string.session_strict else R.string.session_normal,
-                store.attempts
+            val paused = store.isPaused()
+            val manualActive = store.manualRemainingMs() > 0L
+            sessionTitle.setText(
+                when {
+                    paused -> R.string.session_paused
+                    bySchedule -> R.string.session_schedule
+                    else -> R.string.session_title
+                }
             )
-            stopButton.visibility = if (strictNow) View.GONE else View.VISIBLE
+            countdown.text = Store.format(left)
+            sessionNote.text = if (paused) {
+                getString(R.string.paused_note, Store.format(store.pauseRemainingMs()))
+            } else {
+                getString(
+                    if (strictNow) R.string.session_strict else R.string.session_normal,
+                    store.attempts
+                )
+            }
+            pauseButton.visibility = if (manualActive && !paused) View.VISIBLE else View.GONE
+            resumeButton.visibility = if (paused) View.VISIBLE else View.GONE
+            stopButton.visibility = if (strictNow || paused) View.GONE else View.VISIBLE
             emergencyButton.visibility = if (strictNow) View.VISIBLE else View.GONE
         } else {
             setupGroup.visibility = View.VISIBLE
